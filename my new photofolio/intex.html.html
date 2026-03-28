@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maniram Balakumar — Creative Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#0d0c0a;--cream:#f5f0e8;--warm:#c8b89a;--accent:#c9472f;--muted:#7a7165;--surface:#161410;--border:rgba(200,184,154,0.12)}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--cream);font-family:'DM Sans',sans-serif;font-weight:300;overflow-x:hidden;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");pointer-events:none;z-index:999;opacity:.6}
+.cursor{width:10px;height:10px;background:var(--accent);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:difference}
+.cursor-ring{width:36px;height:36px;border:1px solid rgba(200,184,154,.4);border-radius:50%;position:fixed;pointer-events:none;z-index:9998;transform:translate(-50%,-50%)}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;justify-content:space-between;align-items:center;padding:22px 60px;background:rgba(13,12,10,.88);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+nav.scrolled{border-bottom-color:var(--border)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:20px;letter-spacing:.05em;color:var(--cream);text-decoration:none;cursor:pointer;background:none;border:none}
+.nav-links{display:flex;gap:4px;align-items:center}
+.nav-link{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);padding:7px 14px;cursor:pointer;transition:color .2s,background .2s;background:none;border:none;font-family:'DM Sans',sans-serif;border-radius:2px}
+.nav-link:hover{color:var(--cream)}
+.nav-link.active{color:var(--cream);background:rgba(200,184,154,.08)}
+.nav-cta{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cream);background:var(--accent);padding:8px 20px;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+.nav-cta:hover{background:#a33825}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+.hamburger span{display:block;width:22px;height:1px;background:var(--warm);transition:all .3s}
+.mobile-menu{display:none;position:fixed;inset:0;background:var(--ink);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:28px}
+.mobile-menu.open{display:flex}
+.mobile-menu .nav-link{font-size:16px;letter-spacing:.15em}
+.page{display:none;min-height:100vh;padding-top:78px;animation:pgFade .4s ease}
+.page.active{display:block}
+@keyframes pgFade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scanline{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+@keyframes marquee{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 3px rgba(61,153,112,.2)}50%{box-shadow:0 0 0 7px rgba(61,153,112,.06)}}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s,transform .7s}
+.reveal.vis{opacity:1;transform:translateY(0)}
+
+/* ── HOME ── */
+.hero{min-height:calc(100vh - 78px);display:grid;grid-template-columns:1fr 1fr;position:relative;overflow:hidden}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:80px 60px;position:relative;z-index:2}
+.hero-eyebrow{font-size:11px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:22px;animation:fadeUp .8s .1s both}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(46px,5.5vw,82px);font-weight:900;line-height:.92;letter-spacing:-.02em;color:var(--cream);animation:fadeUp .9s .25s both}
+.hero-name em{font-style:italic;color:var(--warm)}
+.hero-roles{margin-top:22px;display:flex;flex-wrap:wrap;gap:8px;animation:fadeUp .8s .4s both}
+.role-badge{font-size:10px;letter-spacing:.15em;text-transform:uppercase;padding:5px 12px;border:1px solid rgba(200,184,154,.2);color:var(--warm)}
+.hero-tagline{margin-top:26px;font-size:14px;line-height:1.85;color:var(--muted);max-width:400px;animation:fadeUp .9s .5s both}
+.hero-tagline strong{color:var(--cream);font-weight:400}
+.hero-cta{margin-top:40px;display:flex;gap:16px;align-items:center;animation:fadeUp .9s .65s both}
+.btn-primary{padding:13px 32px;background:var(--accent);color:var(--cream);font-size:12px;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background .2s,transform .15s;font-family:'DM Sans',sans-serif}
+.btn-primary:hover{background:#a33825;transform:translateY(-1px)}
+.btn-ghost{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--warm);border:none;border-bottom:1px solid rgba(200,184,154,.3);padding-bottom:2px;cursor:pointer;background:none;font-family:'DM Sans',sans-serif;transition:color .2s,border-color .2s}
+.btn-ghost:hover{color:var(--cream);border-bottom-color:var(--cream)}
+.hero-stats{margin-top:52px;display:flex;gap:40px;animation:fadeUp .8s .8s both}
+.stat-num{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--cream);display:block}
+.stat-label{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:2px}
+.hero-right{position:relative;overflow:hidden}
+.hero-img-main{position:absolute;top:0;right:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) contrast(1.1);animation:fadeIn 1.2s .2s both}
+.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to right,var(--ink) 0%,transparent 30%),linear-gradient(to top,var(--ink) 0%,transparent 35%)}
+.hero-img-float{position:absolute;bottom:60px;right:36px;width:155px;height:200px;object-fit:cover;border:3px solid var(--ink);box-shadow:-6px 6px 0 var(--accent);animation:fadeUp 1s .9s both}
+.marquee-wrap{overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0}
+.marquee-track{display:flex;gap:48px;width:max-content;animation:marquee 20s linear infinite}
+.marquee-wrap:hover .marquee-track{animation-play-state:paused}
+.m-item{font-family:'Playfair Display',serif;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:rgba(200,184,154,.3);white-space:nowrap;display:flex;align-items:center;gap:16px}
+.m-dot{width:4px;height:4px;border-radius:50%;background:var(--accent);flex-shrink:0}
+
+/* ── WORK ── */
+.page-hero{padding:72px 60px 52px;border-bottom:1px solid var(--border)}
+.page-eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.page-title{font-family:'Playfair Display',serif;font-size:clamp(38px,5vw,68px);font-weight:900;line-height:.95;letter-spacing:-.02em}
+.page-title em{font-style:italic;color:var(--warm)}
+.page-sub{margin-top:18px;font-size:14px;color:var(--muted);max-width:520px;line-height:1.8}
+.work-filters{display:flex;gap:8px;padding:28px 60px;border-bottom:1px solid var(--border);flex-wrap:wrap}
+.filter-btn{font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:7px 18px;border:1px solid var(--border);background:none;color:var(--muted);cursor:pointer;transition:all .2s;font-family:'DM Sans',sans-serif}
+.filter-btn:hover,.filter-btn.active{border-color:var(--accent);color:var(--cream);background:rgba(201,71,47,.08)}
+.work-grid{padding:40px 60px;display:grid;grid-template-columns:repeat(3,1fr);gap:3px}
+.work-card{position:relative;overflow:hidden;cursor:pointer;aspect-ratio:3/4;transition:opacity .3s}
+.work-card img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.25,.46,.45,.94),filter .4s;filter:saturate(.7) brightness(.9)}
+.work-card:hover img{transform:scale(1.06);filter:saturate(1) brightness(1)}
+.wc-info{position:absolute;inset:0;background:linear-gradient(to top,rgba(13,12,10,.9) 0%,transparent 55%);opacity:0;transition:opacity .3s;display:flex;flex-direction:column;justify-content:flex-end;padding:22px}
+.work-card:hover .wc-info{opacity:1}
+.wc-cat{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.wc-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--cream)}
+.wc-tag{font-size:11px;color:var(--muted);margin-top:3px}
+.work-card.wide{grid-column:span 2}
+.work-featured{padding:0 60px 72px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;margin-top:48px}
+.wf-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
+.wf-title{font-family:'Playfair Display',serif;font-size:30px;font-weight:700;color:var(--cream);margin-bottom:14px}
+.wf-desc{font-size:14px;line-height:1.85;color:var(--muted)}
+.wf-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.wf-tag{font-size:10px;letter-spacing:.12em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--border);color:var(--muted)}
+
+/* ── SERVICES ── */
+.services-grid{padding:40px 60px;display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.svc-card{padding:48px 40px;border:1px solid var(--border);position:relative;overflow:hidden;transition:border-color .3s}
+.svc-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.svc-card:hover{border-color:rgba(200,184,154,.25)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-num{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:rgba(200,184,154,.06);line-height:1;margin-bottom:20px}
+.svc-icon{font-size:28px;margin-bottom:16px;display:block}
+.svc-title{font-family:'Playfair Display',serif;font-size:26px;font-weight:700;color:var(--cream);margin-bottom:14px}
+.svc-desc{font-size:13px;line-height:1.85;color:var(--muted);margin-bottom:24px}
+.svc-list{list-style:none}
+.svc-list li{font-size:13px;color:var(--warm);padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:10px}
+.svc-list li::before{content:'→';color:var(--accent);flex-shrink:0;margin-top:1px}
+.tools-section{padding:56px 60px;background:var(--surface);border-top:1px solid var(--border)}
+.sec-label{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.sec-heading{font-family:'Playfair Display',serif;font-size:28px;font-weight:700;color:var(--cream);margin-bottom:36px}
+.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.tool-group-label{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
+.tool-item{margin-bottom:14px}
+.tool-hdr{display:flex;justify-content:space-between;font-size:13px;color:var(--warm);margin-bottom:7px}
+.tool-track{height:2px;background:rgba(200,184,154,.1);border-radius:2px;overflow:hidden}
+.tool-fill{height:100%;background:var(--accent);border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.16,1,.3,1)}
+.pricing-section{padding:56px 60px}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:36px}
+.price-card{padding:32px 26px;border:1px solid var(--border);position:relative;transition:border-color .3s}
+.price-card.featured{border-color:var(--accent)}
+.price-badge{display:none;position:absolute;top:-1px;left:50%;transform:translateX(-50%);background:var(--accent);font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--cream);padding:4px 14px;white-space:nowrap}
+.price-card.featured .price-badge{display:block}
+.price-type{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.price-name{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--cream);margin-bottom:8px}
+.price-note{font-size:13px;color:var(--muted);margin-bottom:20px;line-height:1.6}
+.price-features{list-style:none}
+.price-features li{font-size:12px;color:var(--warm);padding:6px 0;border-bottom:1px solid var(--border);display:flex;gap:8px}
+.price-features li::before{content:'✓';color:var(--accent);font-size:11px;flex-shrink:0}
+
+/* ── PROCESS ── */
+.process-intro{padding:0 60px 56px;display:grid;grid-template-columns:1fr 1fr;gap:60px;border-bottom:1px solid var(--border)}
+.proc-text{font-size:15px;line-height:1.85;color:var(--muted)}
+.proc-text strong{color:var(--cream);font-weight:400}
+.proc-quote{font-family:'Playfair Display',serif;font-size:22px;font-style:italic;color:var(--warm);line-height:1.5;border-left:2px solid var(--accent);padding-left:24px}
+.timeline{padding:56px 60px;position:relative}
+.timeline::before{content:'';position:absolute;left:calc(60px + 19px);top:56px;bottom:56px;width:1px;background:var(--border)}
+.tl-step{display:grid;grid-template-columns:40px 1fr;gap:36px;margin-bottom:56px;position:relative}
+.tl-dot{width:40px;height:40px;border-radius:50%;border:1px solid rgba(200,184,154,.25);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-size:13px;color:var(--warm);background:var(--ink);position:relative;z-index:1;flex-shrink:0;transition:all .3s}
+.tl-step:hover .tl-dot{border-color:var(--accent);background:rgba(201,71,47,.12);color:var(--cream)}
+.tl-body{padding-top:6px}
+.tl-phase{font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.tl-title{font-family:'Playfair Display',serif;font-size:24px;font-weight:700;color:var(--cream);margin-bottom:10px}
+.tl-desc{font-size:14px;line-height:1.85;color:var(--muted);max-width:560px;margin-bottom:14px}
+.tl-tools{display:flex;flex-wrap:wrap;gap:8px}
+.tl-tool{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 12px;border:1px solid var(--border);color:var(--muted)}
+.collab-section{padding:56px 60px;background:var(--surface);border-top:1px solid var(--border);display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.collab-title{font-family:'Playfair Display',serif;font-size:34px;font-weight:700;line-height:1.1;color:var(--cream);margin-bottom:14px}
+.collab-title em{font-style:italic;color:var(--warm)}
+.collab-desc{font-size:14px;line-height:1.85;color:var(--muted)}
+.collab-list{list-style:none;margin-top:20px}
+.collab-list li{display:flex;align-items:flex-start;gap:12px;font-size:13px;color:var(--warm);padding:10px 0;border-bottom:1px solid var(--border)}
+.collab-list li:last-child{border-bottom:none}
+.collab-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--accent);flex-shrink:0;margin-top:5px}
+
+/* ── ABOUT ── */
+.about-hero{padding:0 60px 56px;display:grid;grid-template-columns:1fr 1.4fr;gap:72px;align-items:start;border-bottom:1px solid var(--border)}
+.about-img-wrap{position:relative}
+.about-img-main{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:center top;filter:saturate(.85);display:block}
+.about-img-badge{position:absolute;bottom:20px;left:-16px;background:var(--accent);padding:14px 18px}
+.aib-num{font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:var(--cream);display:block}
+.aib-label{font-size:9px;letter-spacing:.15em;text-transform:uppercase;color:rgba(245,240,232,.7)}
+.about-content-title{font-family:'Playfair Display',serif;font-size:clamp(30px,4vw,50px);font-weight:900;line-height:1;color:var(--cream);margin-bottom:24px}
+.about-content-title em{font-style:italic;color:var(--warm)}
+.about-para{font-size:14px;line-height:1.9;color:var(--muted);margin-bottom:16px}
+.about-para strong{color:var(--cream);font-weight:400}
+.about-info-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
+.info-item{padding:14px;border:1px solid var(--border)}
+.info-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.info-value{font-size:13px;color:var(--cream)}
+.edu-section{padding:56px 60px;border-bottom:1px solid var(--border)}
+.edu-card{display:grid;grid-template-columns:80px 1fr;gap:28px;align-items:start;padding:28px 0;border-bottom:1px solid var(--border)}
+.edu-card:last-child{border-bottom:none}
+.edu-year{font-family:'Playfair Display',serif;font-size:13px;color:var(--warm);padding-top:4px;line-height:1.4}
+.edu-deg{font-family:'Playfair Display',serif;font-size:19px;font-weight:700;color:var(--cream);margin-bottom:5px}
+.edu-inst{font-size:13px;color:var(--accent);margin-bottom:7px}
+.edu-desc{font-size:13px;color:var(--muted);line-height:1.7}
+.edu-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.edu-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--border);color:var(--muted)}
+.ach-section{padding:56px 60px;background:var(--surface)}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);margin-top:32px}
+.ach-card{padding:36px 28px;background:var(--surface);position:relative;overflow:hidden;transition:background .3s}
+.ach-card:hover{background:var(--ink)}
+.ach-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .4s}
+.ach-card:hover::after{transform:scaleX(1)}
+.ach-icon-big{font-size:32px;margin-bottom:18px;display:block}
+.ach-title{font-family:'Playfair Display',serif;font-size:17px;font-weight:700;color:var(--cream);margin-bottom:9px}
+.ach-body{font-size:13px;color:var(--muted);line-height:1.7}
+.ach-year{margin-top:14px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--accent)}
+
+/* ── CONTACT ── */
+.avail-strip{padding:32px 60px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:16px}
+.avail-left{display:flex;align-items:center;gap:14px}
+.avail-dot{width:8px;height:8px;border-radius:50%;background:#3d9970;animation:pulse 2s ease infinite;flex-shrink:0}
+.avail-text{font-size:14px;color:var(--cream)}
+.avail-sub{font-size:12px;color:var(--muted);margin-top:2px}
+.avail-tags{display:flex;gap:8px;flex-wrap:wrap}
+.avail-tag{font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:5px 12px;border:1px solid var(--border);color:var(--muted)}
+.contact-layout{padding:48px 60px 72px;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.contact-left-title{font-family:'Playfair Display',serif;font-size:clamp(32px,4.5vw,60px);font-weight:900;line-height:.95;color:var(--cream);margin-bottom:24px}
+.contact-left-title em{font-style:italic;color:var(--warm)}
+.contact-intro{font-size:14px;line-height:1.85;color:var(--muted);margin-bottom:36px}
+.contact-cards{display:flex;flex-direction:column;gap:1px}
+.contact-card{display:flex;align-items:center;gap:18px;padding:18px 22px;border:1px solid var(--border);text-decoration:none;transition:border-color .3s,background .2s;cursor:pointer}
+.contact-card:hover{border-color:rgba(200,184,154,.3);background:rgba(200,184,154,.03)}
+.cc-icon{width:38px;height:38px;border:1px solid var(--border);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0;color:var(--warm)}
+.cc-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.cc-value{font-size:13px;color:var(--cream)}
+.cc-arrow{color:var(--accent);font-size:16px;transition:transform .2s;margin-left:auto}
+.contact-card:hover .cc-arrow{transform:translateX(4px)}
+.contact-form-wrap{background:var(--surface);padding:36px;border:1px solid var(--border)}
+.form-title{font-family:'Playfair Display',serif;font-size:20px;font-weight:700;color:var(--cream);margin-bottom:6px}
+.form-sub{font-size:13px;color:var(--muted);margin-bottom:28px}
+.form-group{margin-bottom:18px}
+.form-label{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+.form-input,.form-textarea,.form-select{width:100%;background:rgba(200,184,154,.04);border:1px solid var(--border);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:14px;padding:11px 14px;outline:none;transition:border-color .2s}
+.form-input:focus,.form-textarea:focus,.form-select:focus{border-color:rgba(200,184,154,.35)}
+.form-textarea{min-height:110px;resize:none}
+.form-select{appearance:none;cursor:pointer}
+.form-select option{background:var(--ink)}
+.form-submit{width:100%;padding:13px;background:var(--accent);color:var(--cream);font-size:11px;letter-spacing:.15em;text-transform:uppercase;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s;margin-top:6px}
+.form-submit:hover{background:#a33825}
+.form-success{display:none;text-align:center;padding:40px 20px}
+.form-success-icon{font-size:40px;margin-bottom:12px}
+
+/* FOOTER */
+footer{padding:28px 60px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.foot-copy{font-size:12px;color:var(--muted)}
+.foot-brand{font-family:'Playfair Display',serif;font-size:15px;color:var(--warm)}
+.foot-links{display:flex;gap:20px}
+.foot-links button{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);background:none;border:none;cursor:pointer;font-family:'DM Sans',sans-serif;transition:color .2s}
+.foot-links button:hover{color:var(--cream)}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  nav{padding:18px 24px}
+  .hamburger{display:flex}
+  .nav-links,.nav-cta{display:none}
+  .hero{grid-template-columns:1fr}
+  .hero-left{padding:48px 24px 48px}
+  .hero-right{height:55vw}
+  .hero-img-float{width:100px;height:130px;bottom:16px;right:16px}
+  .page-hero,.work-filters,.work-grid,.work-featured,.services-grid,.tools-section,.pricing-section,.timeline,.collab-section,.about-hero,.edu-section,.ach-section,.avail-strip,.contact-layout{padding-left:24px;padding-right:24px}
+  .work-grid{grid-template-columns:1fr}
+  .work-card.wide{grid-column:span 1}
+  .work-featured,.services-grid,.process-intro,.collab-section,.about-hero,.contact-layout{grid-template-columns:1fr}
+  .tools-grid,.pricing-grid,.ach-grid{grid-template-columns:1fr;background:none}
+  .ach-grid{gap:12px}
+  footer{padding:24px}
+  .timeline::before{left:calc(24px + 19px)}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<nav id="mainNav">
+  <button class="nav-logo" onclick="showPage('home')">MBM</button>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="showPage('home')">Home</button>
+    <button class="nav-link" onclick="showPage('work')">Work</button>
+    <button class="nav-link" onclick="showPage('services')">Services</button>
+    <button class="nav-link" onclick="showPage('process')">Process</button>
+    <button class="nav-link" onclick="showPage('about')">About</button>
+    <button class="nav-cta" onclick="showPage('contact')">Contact</button>
+  </div>
+  <button class="hamburger" id="ham" onclick="toggleMobile()"><span></span><span></span><span></span></button>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <button class="nav-link" onclick="showPage('home');toggleMobile()">Home</button>
+  <button class="nav-link" onclick="showPage('work');toggleMobile()">Work</button>
+  <button class="nav-link" onclick="showPage('services');toggleMobile()">Services</button>
+  <button class="nav-link" onclick="showPage('process');toggleMobile()">Process</button>
+  <button class="nav-link" onclick="showPage('about');toggleMobile()">About</button>
+  <button class="nav-link" onclick="showPage('contact');toggleMobile()">Contact</button>
+</div>
+
+<!-- ══ HOME ══ -->
+<div class="page active" id="page-home">
+  <section class="hero">
+    <div class="hero-left">
+      <p class="hero-eyebrow">B.Tech AI & Data Science · Madurai, India</p>
+      <h1 class="hero-name">Maniram<br><em>Balakumar</em></h1>
+      <div class="hero-roles">
+        <span class="role-badge">AI Artist</span>
+        <span class="role-badge">Graphic Designer</span>
+        <span class="role-badge">Frontend Dev</span>
+        <span class="role-badge">Photographer</span>
+      </div>
+      <p class="hero-tagline">A student at the intersection of <strong>artificial intelligence & Data Science</strong> and creative design — building AI systems, crafting editorial visuals, and developing the web one deliberate line at a time. Founder of <strong>ColorCraftx</strong>.</p>
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="showPage('work')">View Work</button>
+        <button class="btn-ghost" onclick="showPage('contact')">Get in Touch</button>
+      </div>
+      <div class="hero-stats">
+        <div><span class="stat-num">3+</span><span class="stat-label">Featured works</span></div>
+        <div><span class="stat-num">2</span><span class="stat-label">Recognitions</span></div>
+        <div><span class="stat-num">4</span><span class="stat-label">Disciplines</span></div>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img class="hero-img-main" src="beach.jpeg" alt="Maniram Balakumar">
+      <div class="hero-img-overlay"></div>
+      <img class="hero-img-float" src="beach.jpeg" alt="Portrait">
+    </div>
+  </section>
+  <div class="marquee-wrap">
+    <div class="marquee-track">
+      <span class="m-item"><span class="m-dot"></span>AI Artist</span><span class="m-item"><span class="m-dot"></span>Graphic Designer</span><span class="m-item"><span class="m-dot"></span>Editorial Design</span><span class="m-item"><span class="m-dot"></span>Frontend Developer</span><span class="m-item"><span class="m-dot"></span>Data Science</span><span class="m-item"><span class="m-dot"></span>ColorCraftx</span><span class="m-item"><span class="m-dot"></span>Adobe Photoshop</span><span class="m-item"><span class="m-dot"></span>Photographer</span>
+      <span class="m-item"><span class="m-dot"></span>AI Artist</span><span class="m-item"><span class="m-dot"></span>Graphic Designer</span><span class="m-item"><span class="m-dot"></span>Editorial Design</span><span class="m-item"><span class="m-dot"></span>Frontend Developer</span><span class="m-item"><span class="m-dot"></span>Data Science</span><span class="m-item"><span class="m-dot"></span>ColorCraftx</span><span class="m-item"><span class="m-dot"></span>Adobe Photoshop</span><span class="m-item"><span class="m-dot"></span>Photographer</span>
+    </div>
+  </div>
+  <footer><span class="foot-copy">© 2026 Maniram Balakumar M</span><span class="foot-brand">ColorCraftx</span><div class="foot-links"><button onclick="showPage('work')">Work</button><button onclick="showPage('services')">Services</button><button onclick="showPage('contact')">Contact</button></div></footer>
+</div>
+
+<!-- ══ WORK ══ -->
+<div class="page" id="page-work">
+  <div class="page-hero">
+    <p class="page-eyebrow">Portfolio · Selected Works</p>
+    <h1 class="page-title">Work &<br><em>Projects</em></h1>
+    <p class="page-sub">Photography, editorial design, AI art, and frontend projects — each one a deliberate creative statement. Click any piece to view it full size.</p>
+  </div>
+  <div class="work-filters">
+    <button class="filter-btn active" onclick="filterWork('all',this)">All</button>
+    <button class="filter-btn" onclick="filterWork('photo',this)">Photography</button>
+    <button class="filter-btn" onclick="filterWork('design',this)">Graphic Design</button>
+    <button class="filter-btn" onclick="filterWork('ai',this)">AI Art</button>
+    <button class="filter-btn" onclick="filterWork('frontend',this)">Frontend</button>
+  </div>
+  <div class="work-grid">
+    <div class="work-card wide" data-cat="photo" onclick="openLb('/mnt/user-data/uploads/WhatsApp_Image_2026-03-28_at_12_54_14_PM__1_.jpeg')">
+      <img src="beach.jpeg" alt="Beach portrait">
+      <div class="wc-info"><span class="wc-cat">Photography</span><span class="wc-title">Beach Series — Serenity</span><span class="wc-tag">Natural light · Portrait · Candid</span></div>
+    </div>
+    <div class="work-card" data-cat="photo" onclick="openLb('/mnt/user-data/uploads/WhatsApp_Image_2026-03-28_at_12_54_13_PM.jpeg')">
+      <img src="dam.jpeg" alt="Hilltop">
+      <div class="wc-info"><span class="wc-cat">Photography</span><span class="wc-title">Hilltop — Golden Hour</span><span class="wc-tag">Landscape portrait · Natural light</span></div>
+    </div>
+    <div class="work-card" data-cat="photo" onclick="openLb('/mnt/user-data/uploads/WhatsApp_Image_2026-03-28_at_12_54_14_PM.jpeg')">
+      <img src="waves.jpeg" alt="Motion">
+      <div class="wc-info"><span class="wc-cat">Photography</span><span class="wc-title">Beach Series — Motion</span><span class="wc-tag">Dynamic · Overexposed · Mood</span></div>
+    </div>
+    <div class="work-card" data-cat="design" onclick="openLb('/mnt/user-data/uploads/WhatsApp_Image_2026-03-28_at_12_54_14_PM__1_.jpeg')">
+      <img src="magazine.jpeg" alt="Batman editorial" style="filter:saturate(0) contrast(1.3) brightness(.65)">
+      <div class="wc-info"><span class="wc-cat">Editorial Design</span><span class="wc-title">Batman Magazine Cover</span><span class="wc-tag">Photoshop · Typography · Concept</span></div>
+    </div>
+    <div class="work-card" data-cat="design" onclick="openLb('/mnt/user-data/uploads/WhatsApp_Image_2026-03-28_at_12_54_13_PM.jpeg')">
+      <img src="magazine.jpeg" alt="Magazine" style="filter:sepia(.5) contrast(1.2)">
+      <div class="wc-info"><span class="wc-cat">Graphic Design</span><span class="wc-title">College Dept. Magazine</span><span class="wc-tag">Featured photography · Layout</span></div>
+    </div>
+    <div class="work-card" data-cat="ai" onclick="openLb('/mnt/user-data/uploads/WhatsApp_Image_2026-03-28_at_12_54_14_PM.jpeg')">
+      <img src="ai art.jpeg" alt="AI Art" style="filter:hue-rotate(200deg) saturate(1.6) contrast(1.1)">
+      <div class="wc-info"><span class="wc-cat">AI Art</span><span class="wc-title">Generative Concept Series</span><span class="wc-tag">AI augmented · Experimental</span></div>
+    </div>
+  </div>
+  <div class="work-featured reveal">
+    <div>
+      <p class="wf-label">Featured Project · ColorCraftx</p>
+      <h2 class="wf-title">Colorcraftx</h2>
+      <p class="wf-desc">A personal creative concept reimagining Batman on the cover of a high-fashion magazine. Built entirely by hand in Adobe Photoshop and Canva— no AI tools, no pre-made templates. Every layer of typography, shadow, and composition placed with deliberate intention to blend cinematic visuals with editorial design principles. Designed under the ColorCraftx brand as part of an ongoing creative exploration.</p>
+      <div class="wf-tags"><span class="wf-tag">Adobe Photoshop</span><span class="wf-tag">Typography</span><span class="wf-tag">Editorial Layout</span><span class="wf-tag">Concept Art</span><span class="wf-tag">ColorCraftx</span></div>
+    </div>
+    <div style="background:var(--surface);aspect-ratio:3/4;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);position:relative;overflow:hidden">
+      <img src="asthetic.jpeg" style="width:100%;height:100%;object-fit:cover;filter:saturate(0) contrast(1.4) brightness(.55);position:absolute;inset:0" alt="">
+      <div style="position:absolute;inset:0;background:linear-gradient(to top,rgba(13,12,10,.95) 0%,rgba(13,12,10,.25) 100%)"></div>
+      <div style="position:relative;z-index:1;text-align:center;padding:24px">
+        <div style="font-size:8px;letter-spacing:.3em;text-transform:uppercase;color:var(--accent);margin-bottom:10px">ColorCraftx Presents</div>
+        <div style="font-family:'Playfair Display',serif;font-size:44px;font-weight:900;color:var(--cream);letter-spacing:-.02em;line-height:.9">Color<br><em style="color:var(--warm)">Craftx</em></div>
+        <div style="width:36px;height:1px;background:var(--accent);margin:14px auto"></div>
+        <div style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)">Colorcraftx · 2026</div>
+      </div>
+    </div>
+  </div>
+  <footer><span class="foot-copy">© 2026 Maniram Balakumar M</span><span class="foot-brand">ColorCraftx</span><div class="foot-links"><button onclick="showPage('home')">Home</button><button onclick="showPage('services')">Services</button><button onclick="showPage('contact')">Contact</button></div></footer>
+</div>
+
+<!-- ══ SERVICES ══ -->
+<div class="page" id="page-services">
+  <div class="page-hero">
+    <p class="page-eyebrow">What I Offer</p>
+    <h1 class="page-title">Services &<br><em>Expertise</em></h1>
+    <p class="page-sub">From generative AI art to editorial design, frontend development to photography — a multi-disciplinary creative available for internships, freelance work, and collaboration.</p>
+  </div>
+  <div class="services-grid">
+    <div class="svc-card"><div class="svc-num">01</div><span class="svc-icon">🤖</span><h3 class="svc-title">AI Artist</h3><p class="svc-desc">Exploring the boundary between machine intelligence and human creativity — using generative models, prompt engineering, and AI-augmented editing to produce imagery that is both algorithmic and deeply intentional.</p><ul class="svc-list"><li>Generative AI image creation & prompt design</li><li>AI-augmented photo editing & retouching</li><li>Neural style transfer & concept art</li><li>AI data visualisation & creative analytics</li><li>AI research, model exploration & experimentation</li></ul></div>
+    <div class="svc-card"><div class="svc-num">02</div><span class="svc-icon">🎨</span><h3 class="svc-title">Graphic Designer</h3><p class="svc-desc">Every pixel is a deliberate decision. I craft editorial layouts, magazine-style compositions, and brand visuals with typography-first thinking — all manual Photoshop work, no shortcuts — under the ColorCraftx brand.</p><ul class="svc-list"><li>Editorial & magazine layout design</li><li>Adobe Photoshop composition & retouching</li><li>Typography hierarchy & visual branding</li><li>Canva Pro design & branded templates</li><li>Photo editing, color grading & finishing</li></ul></div>
+    <div class="svc-card"><div class="svc-num">03</div><span class="svc-icon">💻</span><h3 class="svc-title">Frontend Developer</h3><p class="svc-desc">Building clean, semantic, and visually considered web experiences. From landing pages to creative portfolio sites — HTML, CSS, and JavaScript used with design sensibility, not just technical output.</p><ul class="svc-list"><li>HTML, CSS & JavaScript development</li><li>Responsive & mobile-first layouts</li><li>Portfolio & personal brand websites</li><li>UI design implementation from mockups</li><li>Web performance & accessibility basics</li></ul></div>
+    <div class="svc-card"><div class="svc-num">04</div><span class="svc-icon">📸</span><h3 class="svc-title">Photography</h3><p class="svc-desc">Capturing stories through natural light and candid moments. My photography has been featured in a college department magazine — a creative practice that runs parallel to my technical and design work.</p><ul class="svc-list"><li>Portrait & lifestyle photography</li><li>Editorial & concept photography</li><li>Adobe Lightroom post-processing</li><li>Photo selection, curation & sequencing</li><li>Magazine & publication-ready photography</li></ul></div>
+  </div>
+  <div class="tools-section reveal">
+    <p class="sec-label">Skills</p>
+    <h2 class="sec-heading">Tools & Proficiency</h2>
+    <div class="tools-grid">
+      <div>
+        <p class="tool-group-label">Design Tools</p>
+        <div class="tool-item"><div class="tool-hdr"><span>Adobe Photoshop</span><span>88%</span></div><div class="tool-track"><div class="tool-fill" data-w=".88"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>Canva Pro</span><span>92%</span></div><div class="tool-track"><div class="tool-fill" data-w=".92"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>Adobe Lightroom</span><span>80%</span></div><div class="tool-track"><div class="tool-fill" data-w=".80"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>Typography & Layout</span><span>85%</span></div><div class="tool-track"><div class="tool-fill" data-w=".85"></div></div></div>
+      </div>
+      <div>
+        <p class="tool-group-label">AI & Data Science</p>
+        <div class="tool-item"><div class="tool-hdr"><span>Prompt Engineering</span><span>90%</span></div><div class="tool-track"><div class="tool-fill" data-w=".90"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>AI Image Generation</span><span>85%</span></div><div class="tool-track"><div class="tool-fill" data-w=".85"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>Data Science (Python)</span><span>75%</span></div><div class="tool-track"><div class="tool-fill" data-w=".75"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>ML Fundamentals</span><span>72%</span></div><div class="tool-track"><div class="tool-fill" data-w=".72"></div></div></div>
+      </div>
+      <div>
+        <p class="tool-group-label">Development</p>
+        <div class="tool-item"><div class="tool-hdr"><span>HTML & CSS</span><span>82%</span></div><div class="tool-track"><div class="tool-fill" data-w=".82"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>JavaScript</span><span>70%</span></div><div class="tool-track"><div class="tool-fill" data-w=".70"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>Responsive Design</span><span>78%</span></div><div class="tool-track"><div class="tool-fill" data-w=".78"></div></div></div>
+        <div class="tool-item"><div class="tool-hdr"><span>UI Design Principles</span><span>80%</span></div><div class="tool-track"><div class="tool-fill" data-w=".80"></div></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="pricing-section reveal">
+    <p class="sec-label">Availability</p>
+    <h2 class="sec-heading">Engagement Types</h2>
+    <div class="pricing-grid">
+      <div class="price-card"><p class="price-type">Option 01</p><h3 class="price-name">Internship</h3><p class="price-note">Structured engagement for companies looking to mentor a driven AI + design student. Full or part-time, remote or hybrid.</p><ul class="price-features"><li>AI & data science project support</li><li>Design & frontend assistance</li><li>Full availability during college breaks</li><li>Remote-friendly</li></ul></div>
+      <div class="price-card featured"><div class="price-badge">Most Common</div><p class="price-type">Option 02</p><h3 class="price-name">Freelance Project</h3><p class="price-note">Project-based creative work across graphic design, AI art, photography editing, and frontend development.</p><ul class="price-features"><li>Editorial & magazine design</li><li>Photo editing & retouching</li><li>AI artwork & visual concepts</li><li>Web pages & landing sites</li></ul></div>
+      <div class="price-card"><p class="price-type">Option 03</p><h3 class="price-name">Collaboration</h3><p class="price-note">Creative partnerships — student projects, startup ventures, or artistic collaborations at any scale.</p><ul class="price-features"><li>Co-create AI + design projects</li><li>Student startup teams</li><li>Open-source creative work</li><li>Exhibition or publication pieces</li></ul></div>
+    </div>
+  </div>
+  <footer><span class="foot-copy">© 2026 Maniram Balakumar M</span><span class="foot-brand">ColorCraftx</span><div class="foot-links"><button onclick="showPage('home')">Home</button><button onclick="showPage('work')">Work</button><button onclick="showPage('contact')">Contact</button></div></footer>
+</div>
+
+<!-- ══ PROCESS ══ -->
+<div class="page" id="page-process">
+  <div class="page-hero">
+    <p class="page-eyebrow">How I Work</p>
+    <h1 class="page-title">Creative<br><em>Process</em></h1>
+    <p class="page-sub">Every project — whether AI art, editorial design, or a coded page — follows the same core discipline: understand deeply, create fearlessly, refine relentlessly.</p>
+  </div>
+  <div class="process-intro reveal">
+    <p class="proc-text">Good work doesn't happen by accident. I approach every project with a structured methodology that blends <strong>analytical thinking</strong> from my AI & Data Science studies with the <strong>intuitive instincts</strong> I've developed through years of design and photography practice.<br><br>The result is creative output that isn't just beautiful — it's <strong>purposeful, considered, and built to communicate something real.</strong></p>
+    <div>
+      <p class="proc-quote">"Creativity and technology can go hand in hand — photography and graphic design allow me to capture ideas, tell stories, and express perspectives in a visual way."</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:14px;letter-spacing:.05em">— Maniram Balakumar M</p>
+    </div>
+  </div>
+  <div class="timeline">
+    <div class="tl-step reveal"><div class="tl-dot">01</div><div class="tl-body"><p class="tl-phase">Discovery</p><h3 class="tl-title">Listen before creating</h3><p class="tl-desc">Every project begins with deep listening — understanding the purpose, the audience, and the emotion the work needs to carry. For AI projects, this means mapping what a model is genuinely capable of and where human creative direction must lead. For design work, it means studying the brief until the solution becomes obvious.</p><div class="tl-tools"><span class="tl-tool">Research</span><span class="tl-tool">Briefing</span><span class="tl-tool">Reference collection</span></div></div></div>
+    <div class="tl-step reveal"><div class="tl-dot">02</div><div class="tl-body"><p class="tl-phase">Concept</p><h3 class="tl-title">Ideate without limits</h3><p class="tl-desc">Rough sketches, moodboards, reference collages, and wild ideas — all welcome. For AI art, this is where prompt exploration runs fast: failing often, finding the unexpected image that earns genuine attention. The concept phase is sacred. No idea is too strange to try once.</p><div class="tl-tools"><span class="tl-tool">Moodboarding</span><span class="tl-tool">Prompt iteration</span><span class="tl-tool">Canva Pro</span></div></div></div>
+    <div class="tl-step reveal"><div class="tl-dot">03</div><div class="tl-body"><p class="tl-phase">Craft</p><h3 class="tl-title">Execute with precision</h3><p class="tl-desc">Manual work in Photoshop, code, or with a camera — layer by layer, decision by decision. Typography is set by hand. Color is chosen deliberately. No filters are used as a substitute for genuine craft. This is where the concept either earns its existence or reveals its weaknesses.</p><div class="tl-tools"><span class="tl-tool">Adobe Photoshop</span><span class="tl-tool">HTML/CSS/JS</span><span class="tl-tool">Lightroom</span></div></div></div>
+    <div class="tl-step reveal"><div class="tl-dot">04</div><div class="tl-body"><p class="tl-phase">Refine</p><h3 class="tl-title">Iterate until it's right</h3><p class="tl-desc">The difference between good and great is always iteration. I revisit hierarchy, contrast, and composition until nothing can be removed without losing meaning. Feedback is sought openly and taken seriously — not defensively. The goal is the best version of the work, not the first version.</p><div class="tl-tools"><span class="tl-tool">Feedback loops</span><span class="tl-tool">Version control</span><span class="tl-tool">Peer review</span></div></div></div>
+    <div class="tl-step reveal"><div class="tl-dot">05</div><div class="tl-body"><p class="tl-phase">Deliver</p><h3 class="tl-title">Ship with story</h3><p class="tl-desc">Every deliverable comes with context — the why behind each decision. Good design is only half the work; the other half is communicating intent clearly. Whether it's a published magazine page, a live website, or a portfolio piece, the work is presented with the narrative it deserves.</p><div class="tl-tools"><span class="tl-tool">Presentation</span><span class="tl-tool">Documentation</span><span class="tl-tool">Deployment</span></div></div></div>
+  </div>
+  <div class="collab-section reveal">
+    <div><h2 class="collab-title">Open to<br><em>Working Together</em></h2><p class="collab-desc">My process adapts to every collaboration — whether you need a quick design turnaround, a long-form AI art project, or an ongoing creative partnership. Here's what working with me looks like in practice.</p></div>
+    <div><ul class="collab-list"><li>Clear communication throughout every stage</li><li>Transparent timelines and honest scope discussions</li><li>Revisions taken seriously, not defensively</li><li>Creative input welcomed — best work is collaborative</li><li>Files delivered in agreed formats on agreed dates</li><li>Long-term relationships over one-off transactions</li></ul></div>
+  </div>
+  <footer><span class="foot-copy">© 2026 Maniram Balakumar M</span><span class="foot-brand">ColorCraftx</span><div class="foot-links"><button onclick="showPage('home')">Home</button><button onclick="showPage('services')">Services</button><button onclick="showPage('contact')">Contact</button></div></footer>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="page" id="page-about">
+  <div class="page-hero">
+    <p class="page-eyebrow">The Person Behind the Work</p>
+    <h1 class="page-title">About<br><em>Maniram</em></h1>
+  </div>
+  <div class="about-hero reveal">
+    <div class="about-img-wrap">
+      <img class="about-img-main" src="main.jpeg" alt="Maniram Balakumar">
+      <div class="about-img-badge"><span class="aib-num">2024</span><span class="aib-label">Started B.Tech</span></div>
+    </div>
+    <div>
+      <h2 class="about-content-title">Creator.<br>Coder.<br><em>Visionary.</em></h2>
+      <p class="about-para">I'm <strong>Maniram Balakumar M</strong>, a B.Tech student specialising in Artificial Intelligence & Data Science at Sethu Institute of Technology, Madurai. My work lives at the intersection of technology and creative expression — from machine learning models to hand-crafted editorial visuals that stop you mid-scroll.</p>
+      <p class="about-para">I founded <strong>ColorCraftx</strong>, a personal creative brand where I explore design, AI concepts, photography, and digital storytelling. It's a space where code meets canvas — and where I prove that technical and creative minds don't have to be separate identities.</p>
+      
+      <div class="about-info-grid">
+        <div class="info-item"><p class="info-label">Location</p><p class="info-value">Madurai, Tamil Nadu, India</p></div>
+        <div class="info-item"><p class="info-label">Degree</p><p class="info-value">B.Tech AI & Data Science</p></div>
+        <div class="info-item"><p class="info-label">Email</p><p class="info-value">manirambalakumar124@gmail.com</p></div>
+        <div class="info-item"><p class="info-label">Website</p><p class="info-value">mrbkofficialwebsite.netlify.app</p></div>
+        <div class="info-item"><p class="info-label">Brand</p><p class="info-value">ColorCraftx</p></div>
+        <div class="info-item"><p class="info-label">Status</p><p class="info-value" style="color:#3d9970">Open to opportunities</p></div>
+      </div>
+    </div>
+  </div>
+  <div class="edu-section reveal">
+    <p class="sec-label" style="margin-bottom:6px">Education</p>
+    <h2 class="sec-heading" style="margin-bottom:8px">Academic Background</h2>
+    <div class="edu-card">
+      <div class="edu-year">2024–<br>2028</div>
+      <div><h3 class="edu-deg">Bachelor of Technology</h3><p class="edu-inst">Artificial Intelligence & Data Science · Sethu Institute of Technology</p><p class="edu-desc">Studying AI fundamentals, machine learning, data science, and their real-world applications. Active in leadership roles within the institution. Using the course as a foundation to merge technical rigour with creative practice — building projects that bridge both worlds.</p><div class="edu-tags"><span class="edu-tag">AI & ML</span><span class="edu-tag">Data Science</span><span class="edu-tag">Python</span><span class="edu-tag">Leadership</span><span class="edu-tag">Madurai</span></div></div>
+    </div>
+  </div>
+  <div class="ach-section reveal">
+    <p class="sec-label" style="margin-bottom:6px">Recognition</p>
+    <h2 class="sec-heading">Achievements</h2>
+    <div class="ach-grid">
+      <div class="ach-card"><span class="ach-icon-big">🏆</span><h3 class="ach-title">Canva Pro Recognition</h3><p class="ach-body">Awarded in the Canva Pro Competition conducted by Reccsar Private Limited — recognised for creativity, design thinking, and visual storytelling that went beyond the expected level.</p><p class="ach-year">2025</p></div>
+      <div class="ach-card"><span class="ach-icon-big">📸</span><h3 class="ach-title">Magazine Feature</h3><p class="ach-body">Photography work featured in the Sethu Institute of Technology department magazine — a milestone that proves creativity and academics aren't mutually exclusive endeavours.</p><p class="ach-year">2025</p></div>
+      <div class="ach-card"><span class="ach-icon-big">🎨</span><h3 class="ach-title">ColorCraftx Brand</h3><p class="ach-body">Founded ColorCraftx — a personal creative brand for editorial design, AI art, and digital storytelling. The Batman InStyle editorial concept was its first signature project.</p><p class="ach-year">2024–present</p></div>
+    </div>
+  </div>
+  <footer><span class="foot-copy">© 2026 Maniram Balakumar M</span><span class="foot-brand">ColorCraftx</span><div class="foot-links"><button onclick="showPage('home')">Home</button><button onclick="showPage('work')">Work</button><button onclick="showPage('contact')">Contact</button></div></footer>
+</div>
+
+<!-- ══ CONTACT ══ -->
+<div class="page" id="page-contact">
+  <div class="page-hero">
+    <p class="page-eyebrow">Get in Touch</p>
+    <h1 class="page-title">Let's Build<br><em>Something</em></h1>
+    <p class="page-sub">Available for internships, freelance projects, creative collaborations, and conversations about AI, design, and the web. Based in Madurai — open to remote work worldwide.</p>
+  </div>
+  <div class="avail-strip reveal">
+    <div class="avail-left">
+      <div class="avail-dot"></div>
+      <div><p class="avail-text">Currently available for new projects</p><p class="avail-sub">Response time: within 24 hours · Madurai, India · Remote-friendly</p></div>
+    </div>
+    <div class="avail-tags"><span class="avail-tag">Internship</span><span class="avail-tag">Freelance</span><span class="avail-tag">Collaboration</span></div>
+  </div>
+  <div class="contact-layout reveal">
+    <div>
+      <h2 class="contact-left-title">Open to<br><em>Opportunities</em></h2>
+      <p class="contact-intro">Whether you have a specific project in mind, want to explore a collaboration, or just want to talk about AI art and design — my inbox is always open. Let's make something worth sharing.</p>
+      <div class="contact-cards">
+        <a href="mailto:manirambalakumar124@gmail.com" class="contact-card">
+          <div class="cc-icon">✉</div>
+          <div><p class="cc-label">Email</p><p class="cc-value">manirambalakumar124@gmail.com</p></div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a href="c:\Users\Manir\Downloads\WhatsApp Image 2026-03-28 at 2.07.18 PM.jpeg target="_blank" class="contact-card">
+          <div class="cc-icon">🌐</div>
+          <div><p class="cc-label">instagram</p><p class="cc-value">https://www.instagram.com/i_am_mrbk?igsh=YmszN2h6OWhtZjYy</p></div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <a href="https://www.linkedin.com/in/maniram-balakumar-m-03179534b" target="_blank" class="contact-card">
+          <div class="cc-icon" style="font-size:13px;font-weight:500">in</div>
+          <div><p class="cc-label">LinkedIn</p><p class="cc-value">maniram-balakumar-m-03179534b</p></div>
+          <span class="cc-arrow">→</span>
+        </a>
+        <div class="contact-card" style="cursor:default">
+          <div class="cc-icon">📍</div>
+          <div><p class="cc-label">Location</p><p class="cc-value">Madurai, Tamil Nadu, India</p></div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3 class="form-title">Send a Message</h3>
+      <p class="form-sub">Fill this in and I'll get back within 24 hours.</p>
+      <div id="contactForm">
+        <div class="form-group"><label class="form-label">Your name</label><input class="form-input" type="text" id="fname" placeholder="e.g. Priya Sharma"></div>
+        <div class="form-group"><label class="form-label">Email address</label><input class="form-input" type="email" id="femail" placeholder="you@example.com"></div>
+        <div class="form-group"><label class="form-label">I'm interested in...</label>
+          <select class="form-select" id="ftype">
+            <option value="">Select a service</option>
+            <option>Graphic Design / Editorial</option>
+            <option>AI Art / Generative Visuals</option>
+            <option>Photography & Editing</option>
+            <option>Frontend Development</option>
+            <option>Internship Opportunity</option>
+            <option>Creative Collaboration</option>
+            <option>Just saying hello</option>
+          </select>
+        </div>
+        <div class="form-group"><label class="form-label">Message</label><textarea class="form-textarea" id="fmsg" placeholder="Tell me about your project, timeline, and what you're hoping to create..."></textarea></div>
+        <button class="form-submit" onclick="submitForm()">Send Message →</button>
+      </div>
+      <div class="form-success" id="formSuccess">
+        <div class="form-success-icon">✓</div>
+        <h3 style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:var(--cream);margin-bottom:8px">Message sent!</h3>
+        <p style="font-size:14px;color:var(--muted)">Thanks for reaching out. I'll be in touch within 24 hours.</p>
+      </div>
+    </div>
+  </div>
+  <footer><span class="foot-copy">© 2026 Maniram Balakumar M · Madurai, India</span><span class="foot-brand">ColorCraftx</span><div class="foot-links"><button onclick="showPage('home')">Home</button><button onclick="showPage('work')">Work</button><button onclick="showPage('about')">About</button></div></footer>
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" style="position:fixed;inset:0;background:rgba(13,12,10,.95);z-index:9000;display:none;align-items:center;justify-content:center;padding:40px" onclick="closeLb()">
+  <button onclick="closeLb()" style="position:absolute;top:26px;right:34px;font-size:28px;color:var(--warm);background:none;border:none;cursor:pointer;font-family:'Playfair Display',serif;line-height:1">×</button>
+  <img id="lb-img" src="" alt="" style="max-width:90vw;max-height:90vh;object-fit:contain">
+</div>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cursor'),ring=document.getElementById('cursorRing');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function animR(){rx+=(mx-rx)*.12;ry+=(my-ry)*.12;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(animR)})();
+
+// NAV SCROLL
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',window.scrollY>30));
+
+// PAGE SWITCHING
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.querySelectorAll('nav .nav-link').forEach(l=>{
+    if(l.textContent.toLowerCase().trim()===id)l.classList.add('active');
+  });
+  window.scrollTo({top:0});
+  setTimeout(()=>{triggerReveals();if(id==='services')animateTools();},120);
+}
+
+// REVEAL
+const ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('vis')}),{threshold:.08});
+function triggerReveals(){document.querySelectorAll('.page.active .reveal').forEach(el=>ro.observe(el))}
+triggerReveals();
+
+// TOOL BARS
+function animateTools(){
+  document.querySelectorAll('#page-services .tool-fill').forEach((bar,i)=>{
+    const w=bar.getAttribute('data-w');
+    bar.style.transform='scaleX(0)';
+    setTimeout(()=>{bar.style.transform='scaleX('+w+')'},i*70+150);
+  });
+}
+
+// WORK FILTER
+function filterWork(cat,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.work-card').forEach(card=>{
+    const show=cat==='all'||card.getAttribute('data-cat')===cat;
+    card.style.opacity=show?'1':'0.15';
+    card.style.pointerEvents=show?'auto':'none';
+    card.style.transition='opacity .3s';
+  });
+}
+
+// MOBILE
+function toggleMobile(){document.getElementById('mobileMenu').classList.toggle('open')}
+
+// LIGHTBOX
+function openLb(src){document.getElementById('lb-img').src=src;document.getElementById('lightbox').style.display='flex'}
+function closeLb(){document.getElementById('lightbox').style.display='none'}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+// FORM
+function submitForm(){
+  const n=document.getElementById('fname').value.trim();
+  const e=document.getElementById('femail').value.trim();
+  if(!n||!e){alert('Please fill in your name and email.');return;}
+  document.getElementById('contactForm').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
